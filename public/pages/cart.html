@@ -1,0 +1,21 @@
+<div class="page" id="pg-cart">
+  <div class="cart-wrap">
+    <div class="section-title" style="margin-bottom:32px"><h2>سلة <span>المشتريات</span></h2></div>
+    <div class="cart-grid">
+      <div class="cart-items-box"><h3>المنتجات المختارة</h3><div id="cartItemsEl"></div></div>
+      <div class="cart-summary">
+        <h3>ملخص الطلب</h3>
+        <div class="cs-row"><span>عدد المنتجات</span><span id="cartCount2">0</span></div>
+        <div class="cs-row total"><span>الإجمالي</span><span id="cartTotalEl">$0.00 USD</span></div>
+        <p role="note" style="margin:14px 0;padding:14px;background:#f3f8f5;border-right:4px solid #237a55;color:#234536;border-radius:8px;line-height:1.7">
+          الأسعار بالدولار الأمريكي. عند اختيار CliQ سيظهر مبلغ التحويل بالدينار وفق سعر الصرف الذي يحدده المتجر؛ راجع المبلغ قبل التحويل.
+        </p>
+        <p id="checkoutStatus" class="auth-note" role="status">تحميل وسائل الدفع…</p>
+        <div id="stripe-button-container" style="margin-top:20px"></div>
+        <div id="tap-button-container" style="margin-top:10px"></div>
+        <div id="cliq-button-container" style="margin-top:10px"></div>
+        <button class="btn-outline" style="width:100%;padding:12px;margin-top:10px" onclick="goPage('courses')">متابعة التسوق</button>
+      </div>
+    </div>
+  </div>
+</div>

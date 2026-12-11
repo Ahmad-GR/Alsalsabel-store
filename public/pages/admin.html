@@ -1,0 +1,70 @@
+<div class="page" id="pg-admin">
+  <div style="background:linear-gradient(135deg,var(--teal),var(--emerald));padding:48px 40px;text-align:center">
+    <h1 style="font-family:'Amiri',serif;font-size:2rem;color:#fff;margin-bottom:6px">لوحة إدارة المتجر</h1>
+    <p style="color:rgba(255,255,255,.8)">إدارة المتجر من حساب المدير</p>
+  </div>
+  <div class="admin-wrap">
+    <div class="admin-tabs" role="tablist" aria-label="أقسام إدارة المتجر">
+      <button type="button" class="atab active" role="tab" aria-controls="atab-list" aria-selected="true" data-admin-tab="list" onclick="showATab('list',this)">المنتجات</button>
+      <button type="button" class="atab" role="tab" aria-controls="atab-add" aria-selected="false" data-admin-tab="add" onclick="showATab('add',this)">إضافة منتج</button>
+      <button type="button" class="atab" role="tab" aria-controls="atab-categories" aria-selected="false" data-admin-tab="categories" onclick="showATab('categories',this)">التصنيفات</button>
+      <button type="button" class="atab" role="tab" aria-controls="atab-users" aria-selected="false" data-admin-tab="users" onclick="showATab('users',this)">العملاء</button>
+      <button type="button" class="atab" role="tab" aria-controls="atab-orders" aria-selected="false" data-admin-tab="orders" onclick="showATab('orders',this)">الطلبات</button>
+    </div>
+    <div class="admin-sec active" id="atab-list"><h3>منتجات المتجر</h3><div class="admin-course-list" id="adminCourseList"></div></div>
+    <div class="admin-sec" id="atab-add">
+      <h3 id="courseFormTitle">إضافة منتج</h3>
+      <input type="hidden" id="editCourseId">
+      <div class="form-grid">
+        <div class="fg"><label for="cTitle">اسم المنتج *</label><input type="text" id="cTitle" maxlength="200" required></div>
+        <div class="fg"><label for="cCat">التصنيف *</label><select id="cCat" required></select></div>
+        <div class="fg"><label for="cPrice">السعر الحالي (USD) *</label><input type="number" id="cPrice" min="0" step="0.01" required></div>
+        <div class="fg"><label for="cProductType">نوع المنتج</label><select id="cProductType" onchange="toggleEbookFileField()"><option value="physical">منتج عادي</option><option value="ebook">كتاب إلكتروني (PDF/EPUB)</option></select></div>
+        <div class="fg"><label for="cOldPrice">السعر قبل التخفيض (اختياري)</label><input type="number" id="cOldPrice" min="0" step="0.01" placeholder="اتركه فارغاً إذا لا يوجد عرض"></div>
+        <div class="fg full" id="ebookFileField" hidden><label for="cEbookFile">ملف الكتاب الإلكتروني *</label><input type="file" id="cEbookFile" accept="application/pdf,application/epub+zip,.pdf,.epub"><small>PDF أو EPUB فقط، حتى 100 ميجابايت. يُحفظ الملف في مساحة خاصة، ويظهر للمشتري بعد تأكيد الدفع فقط. أعد اختيار الملف عند تحديث الكتاب لاستبداله.</small></div>
+        <div class="fg"><label for="cBadge">شارة اختيارية</label><input type="text" id="cBadge" maxlength="50" placeholder="مثال: جديد"></div>
+        <div class="fg full"><label for="cDesc">وصف المنتج *</label><textarea id="cDesc" maxlength="5000" required></textarea></div>
+        <div class="fg full"><label for="cIncludes">تفاصيل إضافية (سطر لكل نقطة)</label><textarea id="cIncludes" maxlength="3000" placeholder="المواصفات أو محتويات المنتج"></textarea></div>
+        <div class="fg full">
+          <label for="cImage">صورة المنتج</label>
+          <input type="file" id="cImage" accept="image/jpeg,image/png,image/webp" onchange="previewCourseImg(this)">
+          <small>JPG أو PNG أو WebP، الحد الأقصى 5 ميجابايت. استخدم صورة تملك حق نشرها.</small>
+          <img id="cImgPreview" class="course-cover-preview" alt="معاينة صورة المنتج" style="display:none">
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px">
+        <button class="btn-primary" style="padding:12px 32px" onclick="saveCourse()">حفظ المنتج</button>
+        <button class="btn-outline" style="padding:12px 24px" onclick="resetCourseForm()">إلغاء</button>
+      </div>
+    </div>
+    <div class="admin-sec" id="atab-categories">
+      <h3>تصنيفات المنتجات</h3>
+      <div style="background:var(--white);border:1px solid var(--parchment);border-radius:var(--r-sm);padding:20px;margin-bottom:18px">
+        <h4 style="font-family:'Amiri',serif;color:var(--emerald);margin-bottom:16px" id="categoryFormTitle">إضافة تصنيف</h4>
+        <input type="hidden" id="editCategoryId">
+        <div class="form-grid">
+          <div class="fg"><label for="catName">اسم التصنيف *</label><input type="text" id="catName" maxlength="80" required></div>
+          <div class="fg"><label for="catSlug">المعرّف اللطيف (Slug) *</label><input type="text" id="catSlug" maxlength="80" required></div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="btn-primary" style="padding:11px 24px" onclick="saveCategory()">حفظ التصنيف</button>
+          <button class="btn-outline" style="padding:11px 24px" onclick="resetCategoryForm()">إلغاء</button>
+        </div>
+      </div>
+      <div id="categoriesList"></div>
+    </div>
+    <div class="admin-sec" id="atab-users">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px">
+        <h3 style="margin-bottom:0">حسابات العملاء</h3>
+        <button class="btn-outline" style="padding:8px 16px" onclick="renderUsers()">تحديث القائمة</button>
+      </div>
+      <p class="auth-note">تسجيل الحسابات متاح للعملاء. يمكن للمديرين الاطلاع على حسابات العملاء ومتابعة طلباتهم.</p>
+      <div id="usersList"></div>
+    </div>
+    <div class="admin-sec" id="atab-orders">
+      <div class="admin-orders-heading"><h3>طلبات المتجر</h3><button class="btn-outline" style="padding:8px 16px" onclick="renderAdminOrders()">تحديث الطلبات</button></div>
+      <p class="auth-note">تظهر أحدث 200 طلب. لا تؤكد التحويل إلا بعد التحقق من استلام المبلغ.</p>
+      <div id="adminOrdersList" aria-live="polite"></div>
+    </div>
+  </div>
+</div>

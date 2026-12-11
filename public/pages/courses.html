@@ -1,0 +1,29 @@
+<div class="page" id="pg-courses">
+  <div style="background:linear-gradient(135deg,var(--teal),var(--emerald));padding:56px 40px;text-align:center">
+    <h1 style="font-family:'Amiri',serif;font-size:2.4rem;color:#fff;margin-bottom:10px">منتجات السلسبيل</h1>
+    <p style="color:rgba(255,255,255,.8)">كتالوج المنتجات التي يعرضها المتجر</p>
+  </div>
+  <div class="courses-page-wrap">
+    <div class="product-controls" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px">
+      <label for="productSearch" class="sr-only">ابحث في المنتجات</label>
+      <input id="productSearch" type="search" placeholder="ابحث عن منتج..." oninput="renderCourses()" style="flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--parchment);border-radius:var(--r-sm);background:var(--white);color:var(--text)">
+      <label for="productSort" class="sr-only">ترتيب المنتجات</label>
+      <select id="productSort" onchange="renderCourses()" style="padding:12px 14px;border:1px solid var(--parchment);border-radius:var(--r-sm);background:var(--white);color:var(--text)">
+        <option value="featured">الترتيب الافتراضي</option>
+        <option value="price-asc">السعر: من الأقل</option>
+        <option value="price-desc">السعر: من الأعلى</option>
+        <option value="name">الاسم: أ–ي</option>
+        <option value="newest">الأحدث أولاً</option>
+        <option value="discount">أعلى تخفيض</option>
+        <option value="rating">الأعلى تقييماً</option>
+      </select>
+      <label class="sr-only" for="productMinPrice">أقل سعر</label>
+      <input id="productMinPrice" type="number" min="0" step="0.01" placeholder="من $" oninput="renderCourses()" class="price-filter-input">
+      <label class="sr-only" for="productMaxPrice">أعلى سعر</label>
+      <input id="productMaxPrice" type="number" min="0" step="0.01" placeholder="إلى $" oninput="renderCourses()" class="price-filter-input">
+      <button id="favoritesOnlyBtn" type="button" class="filter-btn" aria-pressed="false" onclick="toggleFavoritesFilter()">♡ المفضّلة فقط</button>
+    </div>
+    <div class="filters" id="filtersBar" aria-label="تصنيفات المنتجات"></div>
+    <div class="courses-grid" id="coursesGrid" aria-live="polite"></div>
+  </div>
+</div>

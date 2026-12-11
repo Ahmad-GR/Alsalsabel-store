@@ -1,0 +1,95 @@
+<div class="page active" id="pg-home">
+  <section class="hero">
+    <div class="hero-orbit" aria-hidden="true">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="hero-cube cube-one"></div>
+      <div class="hero-cube cube-two"></div>
+      <div class="hero-particle particle-one">✦</div>
+      <div class="hero-particle particle-two">◈</div>
+    </div>
+    <div class="hero-content">
+      <img class="hero-logo" src="Untitled-1.png" alt="السلسبيل">
+      <div class="hero-kicker"><span></span> اختيارات تهمّك <span></span></div>
+      <h1>كل ما تبحث عنه<br>في <span>متجر السلسبيل</span></h1>
+      <p>اكتشف منتجات مختارة بعناية، تعرّف على تفاصيلها وأسعارها، وأكمل طلبك بسهولة من مكان واحد.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="goPage('courses')">تصفح المنتجات</button>
+        <button class="btn-white" onclick="goPage('about')">عن المتجر</button>
+      </div>
+    </div>
+  </section>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">اكتشف</div><div class="stat-lbl">منتجات تناسب احتياجك</div></div>
+    <div class="stat-item"><div class="stat-num">تعرّف</div><div class="stat-lbl">على التفاصيل قبل الشراء</div></div>
+    <div class="stat-item"><div class="stat-num">اختر</div><div class="stat-lbl">ما يناسبك وأضفه للسلة</div></div>
+    <div class="stat-item"><div class="stat-num">تابع</div><div class="stat-lbl">طلباتك من حسابك</div></div>
+  </div>
+
+  <section class="section home-highlight-section" id="homeOffersSection" style="background:var(--cream);display:none">
+    <div class="section-title"><span class="tag">فرص مميزة</span><h2>عروض <span>المتجر</span></h2><p>أسعار خاصة على منتجات مختارة لفترة محدودة.</p></div>
+    <div class="home-courses" id="homeOffers"></div>
+  </section>
+  <section class="section home-highlight-section" id="homeNewSection" style="background:var(--white);display:none">
+    <div class="section-title"><span class="tag">وصل حديثاً</span><h2>أحدث <span>المنتجات</span></h2><p>تعرّف على أحدث ما أُضيف إلى المتجر.</p></div>
+    <div class="home-courses" id="homeNewProducts"></div>
+  </section>
+
+  <section class="section" style="background:var(--cream)">
+    <div class="section-title">
+      <span class="tag">متجر السلسبيل</span>
+      <h2>تصفح <span>المنتجات</span></h2>
+      <p>كل منتج يعرض معلوماته وسعره لتختار بثقة قبل إضافته إلى السلة.</p>
+    </div>
+    <div class="home-courses" id="homeCourses"></div>
+    <div style="text-align:center;margin-top:36px">
+      <button class="btn-gold" onclick="goPage('courses')">عرض جميع المنتجات</button>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--white)">
+    <div class="section-title">
+      <span class="tag">تجربة التسوق</span>
+      <h2>تجربة تسوّق <span>على راحتك</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-icon" aria-hidden="true">✨</div><div class="value-title">منتجات مختارة</div><div class="value-desc">تصفّح مجموعة منتجات صُممت لتجد ما تحتاج إليه بسهولة.</div></div>
+      <div class="value-card"><div class="value-icon" aria-hidden="true">🔎</div><div class="value-title">وصول أسرع</div><div class="value-desc">استخدم البحث والتصنيفات لتصل إلى المنتج المناسب.</div></div>
+      <div class="value-card"><div class="value-icon" aria-hidden="true">🛒</div><div class="value-title">قرار أوضح</div><div class="value-desc">راجع وصف المنتج وسعره قبل إضافته إلى سلة مشترياتك.</div></div>
+      <div class="value-card"><div class="value-icon" aria-hidden="true">📦</div><div class="value-title">متابعة سهلة</div><div class="value-desc">ارجع إلى حسابك لمراجعة طلباتك ومشترياتك.</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-logo"><img src="Untitled-1.png" alt="" loading="lazy"><span class="brand-name-f">السلسبيل</span></div>
+        <p>وجهتك لاكتشاف منتجات مختارة وطلبها بخطوات واضحة.</p>
+      </div>
+      <div class="footer-col"><h2>المنتجات</h2><div id="footerCategories"></div></div>
+      <div class="footer-col">
+        <h2>المتجر</h2>
+        <a onclick="goPage('about')">عن المتجر</a>
+        <a onclick="goPage('contact')">تواصل معنا</a>
+        <a onclick="goPage('account')">حسابي وطلباتي</a>
+        <a onclick="goPage('terms')">شروط الاستخدام</a>
+        <a onclick="goPage('refund')">سياسة الاسترجاع</a>
+      </div>
+      <div class="footer-col">
+        <h2>الخصوصية</h2>
+        <a href="/pages/privacy.html">سياسة الخصوصية</a>
+        <a href="/pages/cookie-policy.html">سياسة الكوكيز</a>
+        <a href="/pages/privacy.html">طلب حذف البيانات</a>
+      </div>
+      <div class="footer-col">
+        <h2>تواصل معنا</h2>
+        <a href="mailto:agr02.project@gmail.com">البريد الإلكتروني</a>
+        <a href="tel:+962788790701">الهاتف</a>
+        <a href="https://wa.me/962788790701" target="_blank" rel="noopener noreferrer">واتساب</a>
+        <a>الأردن</a>
+        <a href="https://alsalsabel.onrender.com/" target="_blank" rel="noopener noreferrer">الموقع الأصلي</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 السلسبيل — جميع الحقوق محفوظة</p><p>تسوّق واكتشف منتجات السلسبيل</p></div>
+  </footer>
+</div>
